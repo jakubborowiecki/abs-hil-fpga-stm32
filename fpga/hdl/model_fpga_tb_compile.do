@@ -1,0 +1,14 @@
+vlib work
+vlog  model_fpga_tc.v
+vlog  filtr_hamulca_f.v
+vlog  filtr_hamulca_r.v
+vlog  Subsystem.v
+vlog  lambda_front_FixPt.v
+vlog  lambda_front.v
+vlog  Subsystem4.v
+vlog  Subsystem1.v
+vlog  Divide.v
+vlog  Subsystem2.v
+vlog  Subsystem3.v
+vlog  model_fpga.v
+vlog  model_fpga_tb.v

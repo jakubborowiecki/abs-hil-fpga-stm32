@@ -1,0 +1,13 @@
+slprj/
+*.slxc
+*.mex*
+*.autosave
+*.asv
+wyniki/
+fpga/vivado/
+*.jou
+*.log
+.Xil/
+stm32/Debug/
+stm32/Release/
+~$*

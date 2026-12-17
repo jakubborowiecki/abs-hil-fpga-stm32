@@ -1,0 +1,12 @@
+model_fpga_tc --> model_fpga_tc
+mil_fpt/model_fpga/filtr_hamulca_f --> filtr_hamulca_f
+mil_fpt/model_fpga/filtr_hamulca_r --> filtr_hamulca_r
+mil_fpt/model_fpga/Subsystem --> Subsystem
+mil_fpt/model_fpga/Subsystem3/lambda_front/lambda_front_FixPt --> lambda_front_FixPt
+mil_fpt/model_fpga/Subsystem3/lambda_front --> lambda_front
+mil_fpt/model_fpga/Subsystem4 --> Subsystem4
+mil_fpt/model_fpga/Subsystem1 --> Subsystem1
+mil_fpt/model_fpga/Subsystem2/Divide --> Divide
+mil_fpt/model_fpga/Subsystem2 --> Subsystem2
+mil_fpt/model_fpga/Subsystem3 --> Subsystem3
+mil_fpt/model_fpga --> model_fpga
