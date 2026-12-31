@@ -134,6 +134,19 @@ xsim tb -R
 
 It compares the six plant outputs with the Simulink fixed-point model and ends with `TEST COMPLETED (PASSED)`.
 
+### Generating the controller C code
+
+In MATLAB, from `fixed_point/` (the parameters come from `uno_data.m`):
+
+```matlab
+uno_data
+cd ../codegen
+load_system('solo_reg_hil')
+slbuild('solo_reg_hil')
+```
+
+The code appears in `codegen/solo_reg_hil_ert_rtw/`. Copy the `.c` and `.h` files of the controller (without `ert_main.c`) into `stm32/Core/Src/` and `stm32/Core/Inc/`, and remove `#include "MW_target_hardware_resources.h"` from `solo_reg_hil.h`.
+
 ## Reference
 
 Vehicle model, parameters and the three-point estimation method follow: R. Bhandari, S. Patil, R. K. Singh, *Surface prediction and control algorithms for anti-lock brake system*, Transportation Research Part C, 21 (2012) 181–195.
