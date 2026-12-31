@@ -106,10 +106,33 @@ In `sil_pil/`, run `uno_data` and open `sil_zamk.slx` (SiL) or `pil_zamk.slx` (P
    | PB3 | JA4 | SCLK |
    | GND | GND | ground |
 
-2. Program the FPGA with a ready bitstream from `fpga/bitstreams/` (`abs_dry_asphalt.bit`, `abs_wet_asphalt.bit`, `abs_snow.bit`; the surface is built into the bitstream), or build it yourself: `vivado -mode batch -source fpga/create_project.tcl`. The committed HDL is generated for snow; for another surface set `nawierzchnia` in `fixed_point/uno_data.m`, regenerate the HDL with HDL Coder and copy it into `fpga/hdl/`.
+2. Program the FPGA with a ready bitstream from `fpga/bitstreams/` (`abs_dry_asphalt.bit`, `abs_wet_asphalt.bit`, `abs_snow.bit`; the surface is built into the bitstream), or build it yourself: `vivado -mode batch -source fpga/create_project.tcl`. The committed HDL in `fpga/hdl/` is generated for dry asphalt; for another surface regenerate it as described below.
 3. Set switch SW2 to 1 so that the torques come from the controller. CPU RESET restarts the manoeuvre at 40 m/s; BTNL changes what the seven-segment display shows (speed, wheel speed, good and bad SPI frames).
 4. Build and flash the project in `stm32/`.
 5. Set the serial port in `hil/hil_nagranie.m`, record a run and compare it with the simulation using `hil/hil_porownanie_mil.m`.
+
+### Generating the HDL and running the testbench
+
+In MATLAB, from `fixed_point/` (the surface is `nawierzchnia` in `uno_data.m`):
+
+```matlab
+uno_data
+load_system('mil_fpt')
+set_param('mil_fpt','StopTime','30308*2^-13')   % testbench length, about 3.7 s
+makehdl('mil_fpt/model_fpga','TargetDirectory','hdlsrc')
+makehdltb('mil_fpt/model_fpga','TargetDirectory','hdlsrc')
+close_system('mil_fpt',0)
+```
+
+Copy the `.v` and `.dat` files from `fixed_point/hdlsrc/mil_fpt/` into `fpga/hdl/`. The testbench can be run there with the Vivado simulator:
+
+```sh
+xvlog *.v
+xelab model_fpga_tb -s tb
+xsim tb -R
+```
+
+It compares the six plant outputs with the Simulink fixed-point model and ends with `TEST COMPLETED (PASSED)`.
 
 ## Reference
 

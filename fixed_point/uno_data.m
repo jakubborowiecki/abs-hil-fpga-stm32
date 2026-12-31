@@ -43,7 +43,7 @@ tab_C = [ 1.2801   23.99    0.5200;    % 1  suchy asfalt
 nazwy_nawierzchni = {'suchy asfalt','mokry asfalt','suchy beton','mokra kostka', ...
                      'sucha kostka','snieg','lod'};
 
-nawierzchnia = 6;
+nawierzchnia = 1;
 
 C1 = tab_C(nawierzchnia,1);
 C2 = tab_C(nawierzchnia,2);
